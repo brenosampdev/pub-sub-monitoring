@@ -101,4 +101,64 @@ defmodule Monitoria.Fila do
   def change_atendimento(%Atendimento{} = atendimento, attrs \\ %{}) do
     Atendimento.changeset(atendimento, attrs)
   end
+
+  @doc """
+  Lista quem está aguardando, em ordem de chegada.
+  """
+  def listar_aguardando do
+    Atendimento
+    |> where([a], a.status == :aguardando)
+    |> order_by([a], asc: a.inserted_at, asc: a.id)
+    |> Repo.all()
+  end
+
+  @doc """
+  Devolve o atendimento em andamento, ou `nil` se não houver.
+  """
+  def atendimento_atual do
+    Atendimento
+    |> where([a], a.status == :em_atendimento)
+    |> first()
+    |> Repo.one()
+  end
+
+  @doc """
+  Chama o primeiro da fila, desde que ninguém esteja em atendimento.
+  """
+  def chamar_proximo do
+    chamar(atendimento_atual(), listar_aguardando())
+  end
+
+  defp chamar(nil, [%Atendimento{status: :aguardando} = proximo | _resto]) do
+    mudar_status(proximo, :em_atendimento)
+  end
+
+  defp chamar(nil, []) do
+    {:error, :fila_vazia}
+  end
+
+  defp chamar(%Atendimento{}, _aguardando) do
+    {:error, :ja_em_atendimento}
+  end
+
+  @doc """
+  Conclui o atendimento em andamento.
+  """
+  def concluir_atual do
+    concluir(atendimento_atual())
+  end
+
+  defp concluir(%Atendimento{status: :em_atendimento} = atual) do
+    mudar_status(atual, :concluido)
+  end
+
+  defp concluir(nil) do
+    {:error, :ninguem_em_atendimento}
+  end
+
+  defp mudar_status(atendimento, status) do
+    atendimento
+    |> Ecto.Changeset.change(status: status)
+    |> Repo.update()
+  end
 end
