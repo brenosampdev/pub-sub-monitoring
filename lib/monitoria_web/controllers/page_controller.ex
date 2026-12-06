@@ -6,7 +6,7 @@ defmodule MonitoriaWeb.PageController do
   end
 
   def regras(conn, _params) do
-    render(conn, :regras, regras: lista_de_regras())
+    render(conn, :regras, page_title: "Regras", regras: lista_de_regras())
   end
 
   defp lista_de_regras do
