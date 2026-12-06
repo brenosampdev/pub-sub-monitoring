@@ -6,6 +6,10 @@ defmodule MonitoriaWeb.FilaLive do
 
   @impl true
   def mount(_params, _session, socket) do
+    if connected?(socket) do
+      Fila.inscrever()
+    end
+
     {:ok,
      socket
      |> assign(:page_title, "Fila")
@@ -22,7 +26,7 @@ defmodule MonitoriaWeb.FilaLive do
   def handle_event("entrar", %{"atendimento" => params}, socket) do
     case Fila.create_atendimento(params) do
       {:ok, _atendimento} ->
-        {:noreply, socket |> assign(:form, novo_form()) |> carregar_fila()}
+        {:noreply, assign(socket, :form, novo_form())}
 
       {:error, changeset} ->
         {:noreply, assign(socket, :form, to_form(changeset))}
@@ -31,11 +35,16 @@ defmodule MonitoriaWeb.FilaLive do
 
   def handle_event("chamar_proximo", _params, socket) do
     Fila.chamar_proximo()
-    {:noreply, carregar_fila(socket)}
+    {:noreply, socket}
   end
 
   def handle_event("concluir", _params, socket) do
     Fila.concluir_atual()
+    {:noreply, socket}
+  end
+
+  @impl true
+  def handle_info(:fila_mudou, socket) do
     {:noreply, carregar_fila(socket)}
   end
 

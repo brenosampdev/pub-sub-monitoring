@@ -8,6 +8,8 @@ defmodule Monitoria.Fila do
 
   alias Monitoria.Fila.Atendimento
 
+  @topico "fila"
+
   @doc """
   Returns the list of atendimentos.
 
@@ -53,6 +55,7 @@ defmodule Monitoria.Fila do
     %Atendimento{}
     |> Atendimento.changeset(attrs)
     |> Repo.insert()
+    |> avisar()
   end
 
   @doc """
@@ -71,6 +74,7 @@ defmodule Monitoria.Fila do
     atendimento
     |> Atendimento.changeset(attrs)
     |> Repo.update()
+    |> avisar()
   end
 
   @doc """
@@ -86,7 +90,9 @@ defmodule Monitoria.Fila do
 
   """
   def delete_atendimento(%Atendimento{} = atendimento) do
-    Repo.delete(atendimento)
+    atendimento
+    |> Repo.delete()
+    |> avisar()
   end
 
   @doc """
@@ -160,5 +166,22 @@ defmodule Monitoria.Fila do
     atendimento
     |> Ecto.Changeset.change(status: status)
     |> Repo.update()
+    |> avisar()
+  end
+
+  @doc """
+  Inscreve o processo atual nos avisos de mudança da fila.
+  """
+  def inscrever do
+    Phoenix.PubSub.subscribe(Monitoria.PubSub, @topico)
+  end
+
+  defp avisar({:ok, atendimento}) do
+    Phoenix.PubSub.broadcast(Monitoria.PubSub, @topico, :fila_mudou)
+    {:ok, atendimento}
+  end
+
+  defp avisar({:error, motivo}) do
+    {:error, motivo}
   end
 end
