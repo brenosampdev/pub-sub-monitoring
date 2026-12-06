@@ -6,6 +6,10 @@ defmodule Monitoria.Fila.Atendimento do
     field :nome, :string
     field :duvida, :string
 
+    field :status, Ecto.Enum,
+      values: [:aguardando, :em_atendimento, :concluido],
+      default: :aguardando
+
     timestamps(type: :utc_datetime)
   end
 
