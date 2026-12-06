@@ -1,0 +1,11 @@
+<Layouts.app flash={@flash}>
+  <h1 class="text-2xl font-bold">Regras da monitoria</h1>
+  <p class="text-base-content/70">Leia antes de entrar na fila.</p>
+
+  <ol class="list-decimal pl-5 space-y-3">
+    <li :for={regra <- @regras}>
+      <span class="font-semibold">{regra.titulo}</span>
+      <p class="text-base-content/70">{regra.descricao}</p>
+    </li>
+  </ol>
+</Layouts.app>
