@@ -45,6 +45,9 @@ defmodule MonitoriaWeb.Layouts do
             <a href={~p"/regras"} class="btn btn-ghost">Regras</a>
           </li>
           <li>
+            <a href={~p"/atendimentos"} class="btn btn-ghost">Atendimentos</a>
+          </li>
+          <li>
             <.theme_toggle />
           </li>
         </ul>

@@ -19,6 +19,11 @@ defmodule MonitoriaWeb.Router do
 
     get "/", PageController, :home
     get "/regras", PageController, :regras
+
+    live "/atendimentos", AtendimentoLive.Index, :index
+    live "/atendimentos/new", AtendimentoLive.Form, :new
+    live "/atendimentos/:id", AtendimentoLive.Show, :show
+    live "/atendimentos/:id/edit", AtendimentoLive.Form, :edit
   end
 
   # Other scopes may use custom stacks.
