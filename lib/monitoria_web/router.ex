@@ -20,6 +20,8 @@ defmodule MonitoriaWeb.Router do
     get "/", PageController, :home
     get "/regras", PageController, :regras
 
+    live "/fila", FilaLive
+
     live "/atendimentos", AtendimentoLive.Index, :index
     live "/atendimentos/new", AtendimentoLive.Form, :new
     live "/atendimentos/:id", AtendimentoLive.Show, :show

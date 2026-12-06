@@ -2,7 +2,7 @@ defmodule MonitoriaWeb.PageController do
   use MonitoriaWeb, :controller
 
   def home(conn, _params) do
-    render(conn, :home)
+    redirect(conn, to: ~p"/fila")
   end
 
   def regras(conn, _params) do

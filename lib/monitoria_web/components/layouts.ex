@@ -42,6 +42,9 @@ defmodule MonitoriaWeb.Layouts do
       <div class="flex-none">
         <ul class="flex px-1 space-x-4 items-center">
           <li>
+            <a href={~p"/fila"} class="btn btn-ghost">Fila</a>
+          </li>
+          <li>
             <a href={~p"/regras"} class="btn btn-ghost">Regras</a>
           </li>
           <li>
