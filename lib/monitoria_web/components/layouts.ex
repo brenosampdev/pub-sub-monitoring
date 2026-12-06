@@ -35,30 +35,20 @@ defmodule MonitoriaWeb.Layouts do
 
   def app(assigns) do
     ~H"""
-    <header class="navbar px-4 sm:px-6 lg:px-8">
+    <header class="navbar flex-wrap bg-base-100 shadow-sm px-4 sm:px-6 lg:px-8">
       <div class="flex-1">
-        <a href={~p"/"} class="text-lg font-semibold">Fila da Monitoria</a>
+        <a href={~p"/"} class="btn btn-ghost text-lg">Fila da Monitoria</a>
       </div>
-      <div class="flex-none">
-        <ul class="flex px-1 space-x-4 items-center">
-          <li>
-            <a href={~p"/fila"} class="btn btn-ghost">Fila</a>
-          </li>
-          <li>
-            <a href={~p"/regras"} class="btn btn-ghost">Regras</a>
-          </li>
-          <li>
-            <a href={~p"/atendimentos"} class="btn btn-ghost">Atendimentos</a>
-          </li>
-          <li>
-            <.theme_toggle />
-          </li>
-        </ul>
-      </div>
+      <ul class="menu menu-horizontal order-last w-full justify-center px-1 sm:order-none sm:w-auto">
+        <li><a href={~p"/fila"}>Fila</a></li>
+        <li><a href={~p"/regras"}>Regras</a></li>
+        <li><a href={~p"/atendimentos"}>Atendimentos</a></li>
+      </ul>
+      <.theme_toggle />
     </header>
 
-    <main class="px-4 py-20 sm:px-6 lg:px-8">
-      <div class="mx-auto max-w-2xl space-y-4">
+    <main class="px-4 py-10 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-4xl space-y-4">
         {render_slot(@inner_block)}
       </div>
     </main>

@@ -1,11 +1,19 @@
 <Layouts.app flash={@flash}>
-  <h1 class="text-2xl font-bold">Regras da monitoria</h1>
-  <p class="text-base-content/70">Leia antes de entrar na fila.</p>
+  <.header>
+    Regras da monitoria
+    <:subtitle>Leia antes de entrar na fila.</:subtitle>
+  </.header>
 
-  <ol class="list-decimal pl-5 space-y-3">
-    <li :for={regra <- @regras}>
-      <span class="font-semibold">{regra.titulo}</span>
-      <p class="text-base-content/70">{regra.descricao}</p>
+  <ol class="list rounded-box border border-base-300 shadow-sm">
+    <li
+      :for={{regra, numero} <- Enum.with_index(@regras, 1)}
+      class="list-row animate-entrar"
+    >
+      <div class="text-3xl font-thin opacity-40 tabular-nums">{numero}</div>
+      <div>
+        <p class="font-semibold">{regra.titulo}</p>
+        <p class="text-base-content/70">{regra.descricao}</p>
+      </div>
     </li>
   </ol>
 </Layouts.app>

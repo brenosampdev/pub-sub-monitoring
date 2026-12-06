@@ -67,43 +67,61 @@ defmodule MonitoriaWeb.FilaLive do
       <.header>
         Fila da Monitoria
         <:subtitle>Entre na fila e acompanhe a sua posição.</:subtitle>
-        <:actions>
-          <span id="total-aguardando" class="badge badge-lg">
-            {length(@aguardando)} aguardando
-          </span>
-          <span :if={@atual} class="badge badge-lg badge-success">1 em atendimento</span>
-        </:actions>
       </.header>
 
-      <div class="grid gap-6 sm:grid-cols-2">
-        <section>
-          <h2 class="font-semibold">Entrar na fila</h2>
-          <.form for={@form} id="fila-form" phx-change="validar" phx-submit="entrar">
-            <.input field={@form[:nome]} type="text" label="Nome" />
-            <.input field={@form[:duvida]} type="textarea" label="Dúvida" />
-            <.button variant="primary" phx-disable-with="Entrando...">Entrar na fila</.button>
-          </.form>
-        </section>
+      <div class="grid items-start gap-4 sm:grid-cols-2">
+        <div class="card card-border bg-base-100 shadow-sm">
+          <div class="card-body">
+            <h2 class="card-title">Entrar na fila</h2>
+            <.form for={@form} id="fila-form" phx-change="validar" phx-submit="entrar">
+              <.input field={@form[:nome]} type="text" label="Nome" />
+              <.input field={@form[:duvida]} type="textarea" label="Dúvida" />
+              <div class="card-actions justify-end">
+                <.button variant="primary" phx-disable-with="Entrando...">Entrar na fila</.button>
+              </div>
+            </.form>
+          </div>
+        </div>
 
-        <section class="space-y-4">
-          <div id="em-atendimento" class="card bg-success text-success-content">
+        <div class="space-y-4">
+          <div class="card card-border bg-base-100 shadow-sm">
             <div class="card-body">
-              <h2 class="text-xs font-bold uppercase tracking-wide">Em atendimento</h2>
-              <p :if={!@atual}>Ninguém em atendimento.</p>
-              <div :if={@atual} class="flex items-center justify-between gap-4">
-                <div class="min-w-0">
-                  <p class="text-lg font-semibold">{@atual.nome}</p>
-                  <p class="text-sm break-words">{@atual.duvida}</p>
+              <h2 class="card-title">
+                <span class={["status", @atual && "status-success motion-safe:animate-chamada"]}></span>
+                Em atendimento
+              </h2>
+              <p :if={!@atual} class="text-base-content/70">Ninguém em atendimento.</p>
+              <div :if={@atual} id="em-atendimento" class="motion-safe:animate-entrar">
+                <p class="font-semibold">{@atual.nome}</p>
+                <p class="text-base-content/70 break-words">{@atual.duvida}</p>
+                <div class="card-actions justify-end">
+                  <.button id="concluir" phx-click="concluir">Concluir</.button>
                 </div>
-                <button id="concluir" class="btn" phx-click="concluir">Concluir</button>
               </div>
             </div>
           </div>
 
-          <div class="card border border-base-300">
+          <div class="card card-border bg-base-100 shadow-sm">
             <div class="card-body">
-              <div class="flex items-center justify-between gap-4">
-                <h2 class="font-semibold">Aguardando</h2>
+              <h2 class="card-title">
+                Aguardando
+                <span id="total-aguardando" class="badge badge-neutral">{length(@aguardando)}</span>
+              </h2>
+              <p :if={@aguardando == []} class="text-base-content/70">Ninguém na fila.</p>
+              <ol id="aguardando" class="list">
+                <li
+                  :for={{atendimento, posicao} <- Enum.with_index(@aguardando, 1)}
+                  id={"atendimento-#{atendimento.id}"}
+                  class="list-row motion-safe:animate-entrar"
+                >
+                  <div class="text-3xl font-thin opacity-40 tabular-nums">{posicao}º</div>
+                  <div class="min-w-0">
+                    <p class="font-semibold">{atendimento.nome}</p>
+                    <p class="text-base-content/70 break-words">{atendimento.duvida}</p>
+                  </div>
+                </li>
+              </ol>
+              <div class="card-actions justify-end">
                 <.button
                   id="chamar-proximo"
                   phx-click="chamar_proximo"
@@ -112,23 +130,9 @@ defmodule MonitoriaWeb.FilaLive do
                   Chamar próximo
                 </.button>
               </div>
-              <p :if={@aguardando == []} class="text-base-content/70">Ninguém na fila.</p>
-              <ol id="aguardando" class="space-y-3">
-                <li
-                  :for={{atendimento, posicao} <- Enum.with_index(@aguardando, 1)}
-                  id={"atendimento-#{atendimento.id}"}
-                  class="flex gap-3"
-                >
-                  <span class="badge badge-neutral">{posicao}º</span>
-                  <div class="min-w-0">
-                    <p class="font-semibold">{atendimento.nome}</p>
-                    <p class="text-sm text-base-content/70 break-words">{atendimento.duvida}</p>
-                  </div>
-                </li>
-              </ol>
             </div>
           </div>
-        </section>
+        </div>
       </div>
     </Layouts.app>
     """
