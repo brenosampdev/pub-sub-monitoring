@@ -108,9 +108,6 @@ defmodule Monitoria.Fila do
     Atendimento.changeset(atendimento, attrs)
   end
 
-  @doc """
-  Lista quem está aguardando, em ordem de chegada.
-  """
   def listar_aguardando do
     Atendimento
     |> where([a], a.status == :aguardando)
@@ -118,9 +115,6 @@ defmodule Monitoria.Fila do
     |> Repo.all()
   end
 
-  @doc """
-  Devolve o atendimento em andamento, ou `nil` se não houver.
-  """
   def atendimento_atual do
     Atendimento
     |> where([a], a.status == :em_atendimento)
@@ -128,9 +122,6 @@ defmodule Monitoria.Fila do
     |> Repo.one()
   end
 
-  @doc """
-  Chama o primeiro da fila, desde que ninguém esteja em atendimento.
-  """
   def chamar_proximo do
     chamar(atendimento_atual(), listar_aguardando())
   end
@@ -147,9 +138,6 @@ defmodule Monitoria.Fila do
     {:error, :ja_em_atendimento}
   end
 
-  @doc """
-  Conclui o atendimento em andamento.
-  """
   def concluir_atual do
     concluir(atendimento_atual())
   end
@@ -169,9 +157,6 @@ defmodule Monitoria.Fila do
     |> avisar()
   end
 
-  @doc """
-  Inscreve o processo atual nos avisos de mudança da fila.
-  """
   def inscrever do
     Phoenix.PubSub.subscribe(Monitoria.PubSub, @topico)
   end
