@@ -36,7 +36,7 @@ defmodule MonitoriaWeb.AtendimentoLiveTest do
 
       assert form_live
              |> form("#atendimento-form", atendimento: @invalid_attrs)
-             |> render_change() =~ "can&#39;t be blank"
+             |> render_change() =~ "não pode ficar em branco"
 
       assert {:ok, index_live, _html} =
                form_live
@@ -62,7 +62,7 @@ defmodule MonitoriaWeb.AtendimentoLiveTest do
 
       assert form_live
              |> form("#atendimento-form", atendimento: @invalid_attrs)
-             |> render_change() =~ "can&#39;t be blank"
+             |> render_change() =~ "não pode ficar em branco"
 
       assert {:ok, index_live, _html} =
                form_live
@@ -109,7 +109,7 @@ defmodule MonitoriaWeb.AtendimentoLiveTest do
 
       assert form_live
              |> form("#atendimento-form", atendimento: @invalid_attrs)
-             |> render_change() =~ "can&#39;t be blank"
+             |> render_change() =~ "não pode ficar em branco"
 
       assert {:ok, show_live, _html} =
                form_live
